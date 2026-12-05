@@ -1,0 +1,222 @@
+% =====================================================================
+%  Response to the referees
+%  ---------------------------------------------------------------------
+%  How to use:
+%   1. Fill in the \papertitle, \journal, \manuscriptid, \authors fields.
+%   2. For each referee, start a \referee{...} section.
+%   3. Paste each referee remark into a  \begin{refcomment} ... \end{refcomment}
+%      and write your answer in the  \begin{reply} ... \end{reply}  that
+%      follows it. Comments are numbered automatically (1.1, 1.2, 2.1, ...).
+%   4. Give a comment a \label{...} to cross-reference it elsewhere,
+%      e.g. "see our reply to Comment~\ref{c:compactness}".
+%   5. Quote revised manuscript text with \begin{revised} ... \end{revised},
+%      and mark small inline changes with \added{...} / \deleted{...}.
+%  Compile with:  pdflatex response.tex   (or latexmk -pdf response.tex)
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[normalem]{ulem}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue}
+
+% ---------------------------------------------------------------------
+%  Paper details  (edit these)
+% ---------------------------------------------------------------------
+\newcommand{\papertitle}{Title of the Paper}
+\newcommand{\journal}{Name of the Journal}
+\newcommand{\manuscriptid}{MS-2026-0000}
+\newcommand{\authors}{First Author and Second Author}
+\newcommand{\editorname}{Professor Editor Name}
+
+% ---------------------------------------------------------------------
+%  Mathematical macros (add the ones used in your paper)
+% ---------------------------------------------------------------------
+\newcommand{\Loc}{\mathbf{Loc}}
+\newcommand{\Frm}{\mathbf{Frm}}
+\newcommand{\Top}{\mathbf{Top}}
+\newcommand{\Op}{\mathcal{O}}
+\newcommand{\pt}{\mathrm{pt}}
+
+% ---------------------------------------------------------------------
+%  Referee / comment / reply machinery
+% ---------------------------------------------------------------------
+\newcounter{referee}
+\newcounter{comment}[referee]
+\renewcommand{\thecomment}{\thereferee.\arabic{comment}}
+
+% \referee{Referee 1}  -- starts a new section and resets comment numbers
+\newcommand{\referee}[1]{%
+  \refstepcounter{referee}%
+  \section*{Response to #1}%
+  \addcontentsline{toc}{section}{Response to #1}}
+
+% The referee's remark, in a shaded box
+\newtcolorbox{refcomment}{%
+  breakable, enhanced,
+  colback=gray!8, colframe=gray!55,
+  boxrule=0.4pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  before upper={\refstepcounter{comment}%
+    \textbf{Comment~\thecomment.}\enspace\itshape},
+  before skip=10pt, after skip=4pt}
+
+% Our answer
+\newenvironment{reply}
+  {\par\noindent\textbf{\color{NavyBlue}Reply.}\enspace}
+  {\par\medskip}
+
+% Quoting revised text from the manuscript
+\newtcolorbox{revised}[1][]{%
+  breakable, enhanced,
+  colback=white, colframe=NavyBlue!60,
+  boxrule=0.4pt, leftrule=2pt, arc=0pt,
+  left=6pt, right=6pt, top=3pt, bottom=3pt,
+  before upper={{\small\bfseries\color{NavyBlue}Revised text#1}\par}}
+
+% Inline change markers
+\newcommand{\added}[1]{{\color{ForestGreen}#1}}
+\newcommand{\deleted}[1]{{\color{BrickRed}\sout{#1}}}
+
+% Location in the manuscript, e.g. \where{p.~5, l.~12}
+\newcommand{\where}[1]{\textsf{[#1]}}
+
+% Theorem-like environments, for when a reply needs a precise statement
+\theoremstyle{plain}
+\newtheorem*{claim}{Claim}
+\newtheorem*{lemma*}{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark*}{Remark}
+
+% =====================================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Response to the Referees}\\[6pt]
+  {\large \emph{\papertitle}}\\[4pt]
+  \authors\\[2pt]
+  Manuscript \manuscriptid\ --- \journal\\[2pt]
+  \today
+\end{center}
+
+\bigskip
+
+% ---------------------------------------------------------------------
+\section*{Letter to the Editor}
+
+Dear \editorname,
+
+We thank you for handling our manuscript \emph{``\papertitle''} and the
+referees for their careful reading and constructive comments. We have
+revised the paper accordingly. Below we reproduce each comment in a shaded
+box, followed by our reply and a description of the corresponding change.
+Page and line numbers refer to the revised manuscript unless otherwise
+stated. A version of the manuscript with changes highlighted is enclosed.
+
+\subsection*{Summary of the main changes}
+\begin{itemize}[leftmargin=*]
+  \item We added a new Section~X, \emph{...}, addressing the question
+        raised in Comment~\ref{c:example-cross-ref}.
+  \item The proof of Theorem~Y has been rewritten to remove the gap
+        pointed out by Referee~1.
+  \item Several typos have been corrected and the exposition of
+        Section~Z has been streamlined.
+\end{itemize}
+
+We hope that the revised version is now suitable for publication in
+\emph{\journal}.
+
+\medskip
+Sincerely,\\
+\authors
+
+\newpage
+
+% ---------------------------------------------------------------------
+\referee{Referee 1}
+
+We thank the referee for the thorough report and for the positive
+assessment of our work.
+
+\begin{refcomment}\label{c:example-cross-ref}
+  The authors claim in Theorem 3.2 that the localic product coincides
+  with the spatial product. This requires a local compactness hypothesis
+  that does not appear in the statement.
+\end{refcomment}
+\begin{reply}
+  We thank the referee for spotting this. The referee is correct: the
+  canonical map $\Op(X\times Y)\to \Op X\otimes \Op Y$ is an
+  isomorphism when $X$ is locally compact (sober), but not in general.
+  We have added this hypothesis to the statement of Theorem~3.2
+  \where{p.~7, l.~4} and inserted the following remark:
+  \begin{revised}[ (p.~7, after Theorem 3.2)]
+    \begin{remark*}
+      Without local compactness the conclusion can fail; for instance,
+      $\Op(\mathbb{Q}\times\mathbb{Q})\not\cong \Op\mathbb{Q}\otimes\Op\mathbb{Q}$.
+    \end{remark*}
+  \end{revised}
+\end{reply}
+
+\begin{refcomment}\label{c:proof-detail}
+  The proof of Lemma 4.1 is too sketchy; please give more detail.
+\end{refcomment}
+\begin{reply}
+  We have expanded the proof, which now occupies \where{pp.~9--10}. In
+  particular, the step previously described as ``straightforward'' is now
+  stated as a separate claim:
+  \begin{claim}
+    If $f\colon L\to M$ is a frame homomorphism with right adjoint $f_*$,
+    then $f_*$ preserves all meets.
+  \end{claim}
+  and proved in full.
+\end{reply}
+
+\begin{refcomment}
+  Minor: on page 3, line 12, ``spacial'' should be ``spatial''.
+\end{refcomment}
+\begin{reply}
+  Corrected: ``\deleted{spacial}\,\added{spatial}''. We also re-read the
+  manuscript for similar typos and corrected several others.
+\end{reply}
+
+% ---------------------------------------------------------------------
+\referee{Referee 2}
+
+We are grateful to the referee for the helpful suggestions.
+
+\begin{refcomment}
+  It would be useful to compare the results with the classical
+  point-set case.
+\end{refcomment}
+\begin{reply}
+  We agree. A comparison is now given in the new Section~5.3
+  \where{p.~14}, where we explain how our results specialise along the
+  adjunction $\Op\dashv\pt$ between $\Top$ and $\Loc$. See also our reply
+  to Comment~\ref{c:example-cross-ref}.
+\end{reply}
+
+\begin{refcomment}
+  The referee suggests citing the work of [reference].
+\end{refcomment}
+\begin{reply}
+  We thank the referee for the suggestion; the reference has been added
+  to the introduction \where{p.~2, l.~25}.
+\end{reply}
+
+\begin{refcomment}
+  The authors should consider removing Section 6.
+\end{refcomment}
+\begin{reply}
+  We respectfully disagree with this suggestion, for the following
+  reason: \dots\ However, to address the referee's concern we have
+  shortened the section and clarified its motivation \where{p.~16}.
+\end{reply}
+
+\end{document}
