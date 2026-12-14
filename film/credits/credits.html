@@ -105,10 +105,15 @@ const voices = [
 const photos = [
   "Bernhard Banaschewski’s colleagues and friends",
   "Marian Oliver",
+  "María José Avilez García",
+  "Ana Belén Avilez García",
+  "Stuart Wayland",
   "OJ-JP / Wikimedia Commons, CC BY-SA 4.0",
   "Andrej Bauer, Photos of Mathematicians, CC BY-SA 2.5",
   "Forest",
   "JustSomePics, Peter Cruickshank / Wikimedia Commons, McMaster University, CC BY-SA 3.0",
+  "Central Intelligence Agency / Wikimedia Commons, public domain",
+  "Anefo, Dutch National Archive / Wikimedia Commons, CC0",
 ];
 
 const CARDS = {
@@ -125,8 +130,9 @@ const CARDS = {
     <div class="voices">${voices.map(([n, a]) => `<div class="n">${n}</div><div class="a">${a}</div>`).join("")}</div>`,
   "thanks": `<div class="label">Special thanks</div><div class="lines">
     <div>President Daniele Struppa<div class="d">Chapman University</div></div>
-    <div>Prof. Andrew Moshier and CECAT</div></div>`,
-  "photos": `<div class="label">Photo credits</div><div class="lines photos">${photos.map((p) => `<div>${p}</div>`).join("")}</div>`,
+    <div>Prof. Andrew Moshier and CECAT</div>
+    <div>Joanne Walters-Wayland</div></div>`,
+  "photos": `<div class="label">Photo and animation credits</div><div class="lines photos">${photos.map((p) => `<div>${p}</div>`).join("")}</div>`,
   "krv": `<div class="label">Presented by</div>${K}<div class="krv">Krv Labs</div>`,
   "copyright": `<div class="pft">${LATTICE}<span class="w">Pointfree<i>Topology</i></span></div>
     <div class="copy">&copy; 2026 Pointfree Topology</div>`,
