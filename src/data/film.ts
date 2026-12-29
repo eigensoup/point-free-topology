@@ -14,7 +14,7 @@ export type Chapter = {
 /**
  * The film is published as seventeen short chapters. Here they are joined
  * end to end into one file, served from Google Cloud Storage: project
- * `pointfreetopology-film`, bucket of the same name.
+ * `pointfreetopology-film`, private bucket of the same name.
  *
  * This is the edited cut. Only the first chapter keeps the opening animation;
  * the rest open on their own title card, except the chapters named for a
@@ -26,8 +26,10 @@ export type Chapter = {
  * kept in the bucket under `original/`, and the first, stream-copied join at
  * `what-is-the-point.mp4`.
  */
-export const filmSrc =
-  "https://storage.googleapis.com/pointfreetopology-film/what-is-the-point-v56.mp4";
+export const filmObject = "what-is-the-point-v56.mp4";
+
+/** Checks for the film's password, then redirects to a temporary link. */
+export const filmSrc = "/what-is-the-point/video";
 
 export const film = {
   title: "What Is the Point?",
