@@ -56,6 +56,29 @@ Every page ends with prev/next pagination derived from the same `nav.ts` array,
 so adding a stop updates the header, the footer, the home index and the
 pagination at once.
 
+## The film
+
+`/what-is-the-point` is behind a shared password until the film's premiere.
+`src/proxy.ts` shows the password page to anyone without a session. Sessions are
+Better Auth's, kept in a signed cookie for 30 days; there is no database.
+
+The film file is in a private Google Cloud Storage bucket. Once unlocked,
+`/what-is-the-point/video` redirects to a link that works for 12 hours. The site
+signs that link by trading its Vercel OIDC token for a Google one, so no Google
+key is stored. That only works on Vercel: locally the page unlocks, but the
+video answers 503.
+
+Set these in Vercel, for Production and Preview (and in `.env.local`). Without
+them the page stays locked:
+
+| Variable | |
+|---|---|
+| `FILM_PASSWORD` | The shared password. This repo is public, so never commit it. |
+| `BETTER_AUTH_SECRET` | Signs the sessions: `openssl rand -base64 32`. Changing it locks everyone out again. |
+
+To open the film to everyone, delete `src/proxy.ts` and the session check in
+`src/app/what-is-the-point/video/route.ts`.
+
 ## Colour palette
 
 Defined once as theme tokens in `src/app/globals.css`, then used everywhere as
