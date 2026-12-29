@@ -21,7 +21,7 @@ export default function UnlockPage() {
           The film premieres at the{" "}
           <TextLink
             href="/conferences/banaschewski100"
-            className="text-iris-soft decoration-iris-soft/40 hover:decoration-iris-soft"
+            className="text-iris-soft! decoration-iris-soft/40! hover:decoration-iris-soft!"
           >
             Banaschewski 100
           </TextLink>{" "}
