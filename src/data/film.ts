@@ -57,7 +57,7 @@ export const chapters: Chapter[] = [
   { n: 6, title: "Introduction to Topology", start: 2547.34, duration: 146.73, poster: "/film/posters/06.jpg" },
   { n: 7, title: "Advanced Studies at Hamburg", start: 2694.07, duration: 172.71, poster: "/film/posters/07.jpg" },
   { n: 8, title: "Thesis", start: 2866.78, duration: 248.71, poster: "/film/posters/08.jpg" },
-  { n: 9, title: "Frames: Point Free Spaces", start: 3115.49, duration: 521.14, poster: "/film/posters/09.jpg" },
+  { n: 9, title: "Frames: Pointfree Spaces", start: 3115.49, duration: 521.14, poster: "/film/posters/09.jpg" },
   { n: 10, title: "Visiting Humboldt University", start: 3636.63, duration: 180.48, poster: "/film/posters/10.jpg" },
   { n: 11, title: "Getting Hired at McMaster University", start: 3817.11, duration: 163.53, poster: "/film/posters/11.jpg" },
   { n: 12, title: "South Africa", start: 3980.64, duration: 439.48, poster: "/film/posters/12.jpg" },
