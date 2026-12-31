@@ -17,16 +17,15 @@ export type Chapter = {
  * `pointfreetopology-film`, private bucket of the same name.
  *
  * This is the edited cut. Only the first chapter keeps the opening animation;
- * the rest open on their own title card, except the chapters named for a
- * place, which open instead on a globe turning to it, its label left on
- * screen after the globe fades. Each chapter's closing card is trimmed so
+ * the rest open on their own title card, followed in the chapters set in a
+ * place by a globe turning to it. Each chapter's closing card is trimmed so
  * they run straight on. Opening and closing credits are added by
  * film/credits/render.sh. The Iran chapter cuts away to photographs from his
  * visit; some photographs are digitally restored. The unedited chapters are
  * kept in the bucket under `original/`, and the first, stream-copied join at
  * `what-is-the-point.mp4`.
  */
-export const filmObject = "what-is-the-point-v56.mp4";
+export const filmObject = "what-is-the-point-v60.mp4";
 
 /** Checks for the film's password, then redirects to a temporary link. */
 export const filmSrc = "/what-is-the-point/video";
@@ -45,7 +44,7 @@ export const film = {
  * found with ffmpeg blackdetect; Lifestyle's comes after Iran's fade to black.
  * v23 opens on 18.89s of credit cards (Krv Labs, Chapman University, Zala
  * Films; counted in chapter 1). Chapter 17 holds Russell's shoes and socks
- * (53s, after Rick Ball's "It just is as if God spoke.") and ends on 52s of
+ * (53s, after Rick Ball's "It just is as if God spoke.") and ends on 79s of
  * credits.
  */
 export const chapters: Chapter[] = [
@@ -57,7 +56,7 @@ export const chapters: Chapter[] = [
   { n: 6, title: "Introduction to Topology", start: 2547.34, duration: 146.73, poster: "/film/posters/06.jpg" },
   { n: 7, title: "Advanced Studies at Hamburg", start: 2694.07, duration: 172.71, poster: "/film/posters/07.jpg" },
   { n: 8, title: "Thesis", start: 2866.78, duration: 248.71, poster: "/film/posters/08.jpg" },
-  { n: 9, title: "Frames: Point Free Spaces", start: 3115.49, duration: 521.14, poster: "/film/posters/09.jpg" },
+  { n: 9, title: "Frames: Pointfree Spaces", start: 3115.49, duration: 521.14, poster: "/film/posters/09.jpg" },
   { n: 10, title: "Visiting Humboldt University", start: 3636.63, duration: 180.48, poster: "/film/posters/10.jpg" },
   { n: 11, title: "Getting Hired at McMaster University", start: 3817.11, duration: 163.53, poster: "/film/posters/11.jpg" },
   { n: 12, title: "South Africa", start: 3980.64, duration: 439.48, poster: "/film/posters/12.jpg" },
@@ -65,7 +64,7 @@ export const chapters: Chapter[] = [
   { n: 14, title: "Collaborators", start: 4727.26, duration: 259.6, poster: "/film/posters/14.jpg" },
   { n: 15, title: "Iran", start: 4986.86, duration: 75.54, poster: "/film/posters/15.jpg" },
   { n: 16, title: "Lifestyle", start: 5062.4, duration: 193.31, poster: "/film/posters/16.jpg" },
-  { n: 17, title: "Axiom of Choice", start: 5255.71, duration: 470.76, poster: "/film/posters/17.jpg" },
+  { n: 17, title: "Axiom of Choice", start: 5255.71, duration: 497.79, poster: "/film/posters/17.jpg" },
 ];
 
 export const filmRuntime = chapters.at(-1)!.start + chapters.at(-1)!.duration;
